@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc
+LayersSetName=Top_Bot_Thru_Holes|DrillFile=老人防摔倒pcb-roundholes.txt|DrillLayers=gtl,gbl
+LayersSetName=Top_Bot_Slot_Holes|DrillFile=老人防摔倒pcb-slotholes.txt|DrillLayers=gtl,gbl

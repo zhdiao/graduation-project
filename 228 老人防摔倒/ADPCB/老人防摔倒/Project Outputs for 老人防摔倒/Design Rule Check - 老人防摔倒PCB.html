@@ -1,0 +1,415 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 8em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://D:\Program Files\AD19\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2026/3/13</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">20:51:52</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc" class="file"><acronym title="E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc">E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">29</td></tr>
+</table>
+</td>
+</table><a name="IDCB3YVEZNL24PKHV3HOZDIHX4JBQ3YMRXR2PXRVNTQGCYQJWY2LQC"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDM2Q5BSUCNP5KHP2O2Y1DK3GMAJ5IRXBQMJOE1IN3IJWYC14EQEXB">Clearance Constraint (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDSLKRNMPIJ2SVIVN3L0SR3ZE1TF0YUQR4P2DJSRP5VDPO5OTNS31I">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDNWACDGQI1BRLEXWIQV21QYCGPIQE1JVQ5RSJPPFPXSC4MMGRLYFM">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDF5EIM0X0DSTKKJUFMJR4OLOV3ZGYDPNMINH1ZCXVLZXXKXRMDMK">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5U3SQIRQ1EK4DF4H4JO3MSBM5IKL0VRV4CYDMSNJBMRKZP0V4N4M">Width Constraint (Min=0.254mm) (Max=0.254mm) (Preferred=0.254mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDN3FUE0YGA3V2I2UHOADME5GTUOMC5H4VFZI2ZSJJNLRDVLPK0BI">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPE33VVRT5LCEETNX3PPX1LNMXBY4WQIY5UTMMRLM2YCD4ZFZN3BJ">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4I0N3QH5BZKJOICZGFODQCB5UGM0T12MC4VPROZAWFHH2DUF0AF">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWB33NFR1Z13JMTPGHGQLCGKKEICWBHHI2QYIKAPOMJ2VZ1YFFKWE">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDTRLCWTRPZANTEQINECB3J53WPEJ1OLVZYDLML2BYTYYWLPZBTWAP">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">29</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2ZKUO3PIPUIJLZHNOHFYWHG2VIGW5PHXIEH5WHGXI41ASXV1UNVH">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDQZUWQ53IFVSVCQIHYSUWRF4WEPZSQ4HRQCIC0CLWG1TBREFMTRSP">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWHAJZSARXED2JTWSE3PYGBFIWJ2SEYXJB2QP2LCKD4JASKL24JIB">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">29</td>
+</tr>
+</table><br><a name="IDTRLCWTRPZANTEQINECB3J53WPEJ1OLVZYDLML2BYTYYWLPZBTWAP"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3175.975mil|Location2.X=3189.358mil|Location1.Y=1615.616mil|Location2.Y=1626.866mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3175.975mil|Location2.X=3189.358mil|Location1.Y=1615.616mil|Location2.Y=1626.866mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.223mm &lt; 0.254mm) Between Pad K1-1(81.055mm,40.168mm) on Multi-Layer And Track (80.899mm,41.402mm)(80.899mm,43.434mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.223mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3220.344mil|Location2.X=3231.594mil|Location1.Y=1554.487mil|Location2.Y=1565.737mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3220.344mil|Location2.X=3231.594mil|Location1.Y=1554.487mil|Location2.Y=1565.737mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.205mm &lt; 0.254mm) Between Pad K1-1(81.055mm,40.168mm) on Multi-Layer And Track (82.169mm,39.624mm)(86.741mm,39.624mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.205mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3220.343mil|Location2.X=3231.593mil|Location1.Y=1574.375mil|Location2.Y=1585.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3220.343mil|Location2.X=3231.593mil|Location1.Y=1574.375mil|Location2.Y=1585.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.205mm &lt; 0.254mm) Between Pad K1-1(81.055mm,40.168mm) on Multi-Layer And Track (82.169mm,40.132mm)(86.741mm,40.132mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.205mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3417.409mil|Location2.X=3428.659mil|Location1.Y=1549.36mil|Location2.Y=1561.8mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3417.409mil|Location2.X=3428.659mil|Location1.Y=1549.36mil|Location2.Y=1561.8mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.227mm &lt; 0.254mm) Between Pad K1-1(87.855mm,40.168mm) on Multi-Layer And Track (82.169mm,39.624mm)(86.741mm,39.624mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.227mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3415.103mil|Location2.X=3426.353mil|Location1.Y=1574.375mil|Location2.Y=1585.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3415.103mil|Location2.X=3426.353mil|Location1.Y=1574.375mil|Location2.Y=1585.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.037mm &lt; 0.254mm) Between Pad K1-1(87.855mm,40.168mm) on Multi-Layer And Track (82.169mm,40.132mm)(86.741mm,40.132mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.037mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3459.375mil|Location2.X=3470.625mil|Location1.Y=1616.285mil|Location2.Y=1627.535mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3459.375mil|Location2.X=3470.625mil|Location1.Y=1616.285mil|Location2.Y=1627.535mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.157mm &lt; 0.254mm) Between Pad K1-1(87.855mm,40.168mm) on Multi-Layer And Track (88.011mm,41.402mm)(88.011mm,43.434mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.157mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3178.946mil|Location2.X=3190.196mil|Location1.Y=1712.76mil|Location2.Y=1724.01mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3178.946mil|Location2.X=3190.196mil|Location1.Y=1712.76mil|Location2.Y=1724.01mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.173mm &lt; 0.254mm) Between Pad K1-2(81.055mm,44.668mm) on Multi-Layer And Track (80.899mm,41.402mm)(80.899mm,43.434mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.173mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3220.343mil|Location2.X=3231.593mil|Location1.Y=1754.375mil|Location2.Y=1765.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3220.343mil|Location2.X=3231.593mil|Location1.Y=1754.375mil|Location2.Y=1765.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.205mm &lt; 0.254mm) Between Pad K1-2(81.055mm,44.668mm) on Multi-Layer And Track (82.169mm,44.704mm)(86.741mm,44.704mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.205mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3220.344mil|Location2.X=3231.594mil|Location1.Y=1774.263mil|Location2.Y=1785.513mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3220.344mil|Location2.X=3231.594mil|Location1.Y=1774.263mil|Location2.Y=1785.513mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.205mm &lt; 0.254mm) Between Pad K1-2(81.055mm,44.668mm) on Multi-Layer And Track (82.169mm,45.212mm)(86.741mm,45.212mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.205mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3418.742mil|Location2.X=3429.992mil|Location1.Y=1754.092mil|Location2.Y=1765.342mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3418.742mil|Location2.X=3429.992mil|Location1.Y=1754.092mil|Location2.Y=1765.342mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.222mm &lt; 0.254mm) Between Pad K1-2(87.855mm,44.668mm) on Multi-Layer And Track (82.169mm,44.704mm)(86.741mm,44.704mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.222mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3419.044mil|Location2.X=3430.294mil|Location1.Y=1774.083mil|Location2.Y=1785.333mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3419.044mil|Location2.X=3430.294mil|Location1.Y=1774.083mil|Location2.Y=1785.333mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.237mm &lt; 0.254mm) Between Pad K1-2(87.855mm,44.668mm) on Multi-Layer And Track (82.169mm,45.212mm)(86.741mm,45.212mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.237mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3453.677mil|Location2.X=3465.497mil|Location1.Y=1711.993mil|Location2.Y=1723.243mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3453.677mil|Location2.X=3465.497mil|Location1.Y=1711.993mil|Location2.Y=1723.243mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.229mm &lt; 0.254mm) Between Pad K1-2(87.855mm,44.668mm) on Multi-Layer And Track (88.011mm,41.402mm)(88.011mm,43.434mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.229mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3540.167mil|Location2.X=3547.833mil|Location1.Y=4471.167mil|Location2.Y=4478.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3540.167mil|Location2.X=3547.833mil|Location1.Y=4471.167mil|Location2.Y=4478.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad P1-1(90.765mm,113.57mm) on Multi-Layer And Track (88.9mm,113.665mm)(89.916mm,113.665mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3601.852mil|Location2.X=3613.102mil|Location1.Y=4436.108mil|Location2.Y=4447.358mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3601.852mil|Location2.X=3613.102mil|Location1.Y=4436.108mil|Location2.Y=4447.358mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.23mm &lt; 0.254mm) Between Pad P1-1(90.765mm,113.57mm) on Multi-Layer And Track (91.846mm,112.15mm)(91.846mm,119.084mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.23mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3539.798mil|Location2.X=3551.048mil|Location1.Y=4544.211mil|Location2.Y=4555.461mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3539.798mil|Location2.X=3551.048mil|Location1.Y=4544.211mil|Location2.Y=4555.461mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.072mm &lt; 0.254mm) Between Pad P1-2(90.765mm,115.57mm) on Multi-Layer And Track (89.408mm,115.57mm)(89.916mm,115.57mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.072mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3601.617mil|Location2.X=3612.867mil|Location1.Y=4549.7mil|Location2.Y=4560.95mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3601.617mil|Location2.X=3612.867mil|Location1.Y=4549.7mil|Location2.Y=4560.95mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.242mm &lt; 0.254mm) Between Pad P1-2(90.765mm,115.57mm) on Multi-Layer And Track (91.846mm,112.15mm)(91.846mm,119.084mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.242mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3539.742mil|Location2.X=3550.992mil|Location1.Y=4619.213mil|Location2.Y=4630.463mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3539.742mil|Location2.X=3550.992mil|Location1.Y=4619.213mil|Location2.Y=4630.463mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.07mm &lt; 0.254mm) Between Pad P1-3(90.765mm,117.57mm) on Multi-Layer And Track (88.9mm,117.475mm)(89.916mm,117.475mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.07mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3601.617mil|Location2.X=3612.867mil|Location1.Y=4628.44mil|Location2.Y=4639.69mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3601.617mil|Location2.X=3612.867mil|Location1.Y=4628.44mil|Location2.Y=4639.69mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.242mm &lt; 0.254mm) Between Pad P1-3(90.765mm,117.57mm) on Multi-Layer And Track (91.846mm,112.15mm)(91.846mm,119.084mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.242mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3337.418mil|Location2.X=3348.668mil|Location1.Y=4621.331mil|Location2.Y=4632.581mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3337.418mil|Location2.X=3348.668mil|Location1.Y=4621.331mil|Location2.Y=4632.581mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.205mm &lt; 0.254mm) Between Pad P1-4(85.765mm,117.57mm) on Multi-Layer And Track (84.709mm,112.15mm)(84.709mm,119.084mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.205mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3398.481mil|Location2.X=3409.731mil|Location1.Y=4619.553mil|Location2.Y=4630.803mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3398.481mil|Location2.X=3409.731mil|Location1.Y=4619.553mil|Location2.Y=4630.803mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.096mm &lt; 0.254mm) Between Pad P1-4(85.765mm,117.57mm) on Multi-Layer And Track (86.614mm,117.475mm)(87.63mm,117.475mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.096mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3337.418mil|Location2.X=3348.668mil|Location1.Y=4542.591mil|Location2.Y=4553.841mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3337.418mil|Location2.X=3348.668mil|Location1.Y=4542.591mil|Location2.Y=4553.841mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.205mm &lt; 0.254mm) Between Pad P1-5(85.765mm,115.57mm) on Multi-Layer And Track (84.709mm,112.15mm)(84.709mm,119.084mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.205mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3398.538mil|Location2.X=3409.788mil|Location1.Y=4544.551mil|Location2.Y=4555.801mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3398.538mil|Location2.X=3409.788mil|Location1.Y=4544.551mil|Location2.Y=4555.801mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.093mm &lt; 0.254mm) Between Pad P1-5(85.765mm,115.57mm) on Multi-Layer And Track (86.614mm,115.57mm)(87.122mm,115.57mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.093mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3337.418mil|Location2.X=3348.668mil|Location1.Y=4463.851mil|Location2.Y=4475.101mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3337.418mil|Location2.X=3348.668mil|Location1.Y=4463.851mil|Location2.Y=4475.101mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.205mm &lt; 0.254mm) Between Pad P1-6(85.765mm,113.57mm) on Multi-Layer And Track (84.709mm,112.15mm)(84.709mm,119.084mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.205mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3398.594mil|Location2.X=3409.844mil|Location1.Y=4469.55mil|Location2.Y=4480.8mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3398.594mil|Location2.X=3409.844mil|Location1.Y=4469.55mil|Location2.Y=4480.8mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.091mm &lt; 0.254mm) Between Pad P1-6(85.765mm,113.57mm) on Multi-Layer And Track (86.614mm,113.665mm)(87.63mm,113.665mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.091mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3742.269mil|Location2.X=3753.519mil|Location1.Y=4419.375mil|Location2.Y=4430.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3742.269mil|Location2.X=3753.519mil|Location1.Y=4419.375mil|Location2.Y=4430.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad P2-1(96.52mm,111.967mm) on Multi-Layer And Track (93.726mm,112.395mm)(94.996mm,112.395mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3846.864mil|Location2.X=3858.114mil|Location1.Y=4424.09mil|Location2.Y=4436.515mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3846.864mil|Location2.X=3858.114mil|Location1.Y=4424.09mil|Location2.Y=4436.515mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.197mm &lt; 0.254mm) Between Pad P2-1(96.52mm,111.967mm) on Multi-Layer And Track (98.044mm,112.395mm)(99.06mm,112.395mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3684.375mil|Location2.X=3695.625mil|Location1.Y=4448.056mil|Location2.Y=4459.306mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3684.375mil|Location2.X=3695.625mil|Location1.Y=4448.056mil|Location2.Y=4459.306mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.187mm &lt; 0.254mm) Between Pad P2-3(93.82mm,114.467mm) on Multi-Layer And Track (93.726mm,112.395mm)(93.726mm,112.903mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.187mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3684.375mil|Location2.X=3695.625mil|Location1.Y=4552.268mil|Location2.Y=4563.518mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3684.375mil|Location2.X=3695.625mil|Location1.Y=4552.268mil|Location2.Y=4563.518mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.107mm &lt; 0.254mm) Between Pad P2-3(93.82mm,114.467mm) on Multi-Layer And Track (93.726mm,115.951mm)(93.726mm,123.063mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.107mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\%E5%AE%87%E5%8D%9A%E7%A7%91%E6%8A%80\%E5%AE%A2%E6%9C%8D2\228 %E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\ADPCB\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92\%E8%80%81%E4%BA%BA%E9%98%B2%E6%91%94%E5%80%92PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3715.536mil|Location2.X=3726.786mil|Location1.Y=4451.736mil|Location2.Y=4462.986mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\宇博科技\客服2\228 老人防摔倒\ADPCB\老人防摔倒\老人防摔倒PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3715.536mil|Location2.X=3726.786mil|Location1.Y=4451.736mil|Location2.Y=4462.986mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.195mm &lt; 0.254mm) Between Pad P2-3(93.82mm,114.467mm) on Multi-Layer And Track (94.742mm,112.395mm)(94.742mm,121.285mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.195mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

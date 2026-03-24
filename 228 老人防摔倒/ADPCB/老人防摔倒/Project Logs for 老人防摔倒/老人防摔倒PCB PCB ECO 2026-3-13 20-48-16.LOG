@@ -1,0 +1,102 @@
+Added Component: Designator=BLUETOOTH1(蓝牙)
+Add component. Clean all parameters for all variants
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Added Component: Designator=JP1(DS1302)
+Add component. Clean all parameters for all variants
+Add component (AddParameter): Name = "BOM名称"; Value = "5P接插件"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "学习资源"; Value = "www.ooocke.com"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "版权归属"; Value = "源创客"; VariantName = "[No Variations]"
+Added Component: Designator=K1(TSW DIP-6*6*5)
+Add component. Clean all parameters for all variants
+Added Component: Designator=P1(KFT DIP-7X7)
+Add component. Clean all parameters for all variants
+Added Component: Designator=P2(DC-002)
+Add component. Clean all parameters for all variants
+Added Component: Designator=P3(OLED 0.96-4P)
+Add component. Clean all parameters for all variants
+Added Component: Designator=U1(STM32F103C8T6)
+Add component. Clean all parameters for all variants
+Added Component: Designator=U2(ESP-01S)
+Add component. Clean all parameters for all variants
+Added Component: Designator=U3(MAX30102模块)
+Add component. Clean all parameters for all variants
+Added Component: Designator=U4(MPU6050)
+Add component. Clean all parameters for all variants
+Added Pin To Net: NetName=DS_CLK Pin=JP1-3
+Added Pin To Net: NetName=DS_CLK Pin=U1-12
+Added Net: Name=DS_CLK
+Added Pin To Net: NetName=DS_DAT Pin=JP1-4
+Added Pin To Net: NetName=DS_DAT Pin=U1-11
+Added Net: Name=DS_DAT
+Added Pin To Net: NetName=DS_RST Pin=JP1-5
+Added Pin To Net: NetName=DS_RST Pin=U1-10
+Added Net: Name=DS_RST
+Added Pin To Net: NetName=GND Pin=BLUETOOTH1-4
+Added Pin To Net: NetName=GND Pin=JP1-2
+Added Pin To Net: NetName=GND Pin=K1-1
+Added Pin To Net: NetName=GND Pin=P2-2
+Added Pin To Net: NetName=GND Pin=P2-3
+Added Pin To Net: NetName=GND Pin=P3-1
+Added Pin To Net: NetName=GND Pin=U1-19
+Added Pin To Net: NetName=GND Pin=U1-20
+Added Pin To Net: NetName=GND Pin=U1-39
+Added Pin To Net: NetName=GND Pin=U2-5
+Added Pin To Net: NetName=GND Pin=U3-4
+Added Pin To Net: NetName=GND Pin=U3-8
+Added Pin To Net: NetName=GND Pin=U4-2
+Added Net: Name=GND
+Added Pin To Net: NetName=KEY1 Pin=K1-2
+Added Pin To Net: NetName=KEY1 Pin=U1-21
+Added Net: Name=KEY1
+Added Pin To Net: NetName=M_INT Pin=U1-6
+Added Pin To Net: NetName=M_INT Pin=U3-5
+Added Net: Name=M_INT
+Added Pin To Net: NetName=M_SCL Pin=U1-36
+Added Pin To Net: NetName=M_SCL Pin=U3-3
+Added Net: Name=M_SCL
+Added Pin To Net: NetName=M_SDA Pin=U1-37
+Added Pin To Net: NetName=M_SDA Pin=U3-2
+Added Net: Name=M_SDA
+Added Pin To Net: NetName=MPU_SCL Pin=U1-34
+Added Pin To Net: NetName=MPU_SCL Pin=U4-3
+Added Net: Name=MPU_SCL
+Added Pin To Net: NetName=MPU_SDA Pin=U1-35
+Added Pin To Net: NetName=MPU_SDA Pin=U4-4
+Added Net: Name=MPU_SDA
+Added Pin To Net: NetName=NetP1_2 Pin=P1-2
+Added Pin To Net: NetName=NetP1_2 Pin=P2-1
+Added Net: Name=NetP1_2
+Added Pin To Net: NetName=OLED_SCL Pin=P3-3
+Added Pin To Net: NetName=OLED_SCL Pin=U1-13
+Added Net: Name=OLED_SCL
+Added Pin To Net: NetName=OLED_SDA Pin=P3-4
+Added Pin To Net: NetName=OLED_SDA Pin=U1-14
+Added Net: Name=OLED_SDA
+Added Pin To Net: NetName=PA2 Pin=BLUETOOTH1-2
+Added Pin To Net: NetName=PA2 Pin=U1-7
+Added Net: Name=PA2
+Added Pin To Net: NetName=PA3 Pin=BLUETOOTH1-3
+Added Pin To Net: NetName=PA3 Pin=U1-8
+Added Net: Name=PA3
+Added Pin To Net: NetName=PA9 Pin=U1-26
+Added Pin To Net: NetName=PA9 Pin=U2-8
+Added Net: Name=PA9
+Added Pin To Net: NetName=PA10 Pin=U1-27
+Added Pin To Net: NetName=PA10 Pin=U2-1
+Added Net: Name=PA10
+Added Pin To Net: NetName=VCC3.3 Pin=JP1-1
+Added Pin To Net: NetName=VCC3.3 Pin=P3-2
+Added Pin To Net: NetName=VCC3.3 Pin=U1-18
+Added Pin To Net: NetName=VCC3.3 Pin=U1-40
+Added Pin To Net: NetName=VCC3.3 Pin=U2-4
+Added Pin To Net: NetName=VCC3.3 Pin=U3-1
+Added Pin To Net: NetName=VCC3.3 Pin=U4-1
+Added Net: Name=VCC3.3
+Added Pin To Net: NetName=VCC5 Pin=BLUETOOTH1-5
+Added Pin To Net: NetName=VCC5 Pin=P1-3
+Added Pin To Net: NetName=VCC5 Pin=U1-38
+Added Net: Name=VCC5
+Added Class: Name=老人防摔倒
+Added Room: Name=老人防摔倒

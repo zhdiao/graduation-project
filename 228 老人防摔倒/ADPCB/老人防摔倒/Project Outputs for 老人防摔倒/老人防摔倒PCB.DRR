@@ -1,0 +1,19 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: 老人防摔倒PCB.PcbDoc   2026/3/13  20:52:23
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : 老人防摔倒PCB-RoundHoles.TXT
+ASCII SlotHoles File : 老人防摔倒PCB-SlotHoles.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      24mil (0.6mm)                                             Slot              3         PTH        0.00inch (0.00mm)
+T2      28mil (0.711mm)                                           Round             2         PTH        0.00inch (0.00mm)
+T3      32mil (0.8mm)                                             Round             12        PTH        0.00inch (0.00mm)
+T4      35mil (0.9mm)                                             Round             73        PTH        0.00inch (0.00mm)
+T5      39mil (1mm)                                               Round             4         PTH        0.00inch (0.00mm)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              94
+
+Total Processing Time (hh:mm:ss) : 00:00:00

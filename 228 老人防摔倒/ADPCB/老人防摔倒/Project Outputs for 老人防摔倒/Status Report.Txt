@@ -1,0 +1,13 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [老人防摔倒.PrjPcb]
+   Generated File[老人防摔倒PCB-RoundHoles.TXT]
+   Generated File[老人防摔倒PCB-SlotHoles.TXT]
+   Generated File[老人防摔倒PCB.LDP]
+   Generated File[老人防摔倒PCB.DRR]
+
+
+Files Generated   : 4
+Documents Printed : 0
+
+Finished Output Generation At 20:52:23 On 2026/3/13
